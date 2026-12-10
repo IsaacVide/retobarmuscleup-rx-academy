@@ -160,7 +160,8 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"
 const get=k=>{try{return localStorage.getItem(k)}catch(e){return null}};
 const set=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}};
 let opt=get("rbmu-opt")||"C";
-W.forEach(w=>{if(w.openAt&&Date.now()>=Date.parse(w.openAt))w.open=true});
+const PREV=new URLSearchParams(location.search).get("v")==="isaac";
+W.forEach(w=>{if((w.openAt&&Date.now()>=Date.parse(w.openAt))||(PREV&&w.C))w.open=true});
 let cur=W.filter(w=>w.open).pop().n;
 const ladder=document.getElementById("ladder"),main=document.getElementById("week");
 const lockSvg='<svg viewBox="0 0 56 56" aria-hidden="true"><rect x="12" y="24" width="32" height="24" rx="5" fill="#FFD51E"/><path d="M19 24v-6a9 9 0 0 1 18 0v6" fill="none" stroke="#FFD51E" stroke-width="5"/><circle cx="28" cy="35" r="3.5" fill="#111"/></svg>';
